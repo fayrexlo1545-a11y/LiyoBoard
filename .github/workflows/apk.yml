@@ -15,6 +15,7 @@ jobs:
       - run: |
           echo "android.useAndroidX=true" >> gradle.properties
           sed -i 's/android:theme="[^"]*"/android:theme="@style\/Theme.MaterialComponents.DayNight.NoActionBar"/g' app/src/main/AndroidManifest.xml
+          sed -i 's/<Switch\b/<com.google.android.material.switchmaterial.SwitchMaterial/g; s/<\/Switch>/<\/com.google.android.material.switchmaterial.SwitchMaterial>/g' app/src/main/res/layout/*.xml
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
