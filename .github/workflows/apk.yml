@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug --console=plain 2>&1 | grep -i -E "error|failed|exception|missing|could not|unresolved|not found" -C 3
+      - run: echo "android.useAndroidX=true" >> gradle.properties && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: LiyoBoard-APK
